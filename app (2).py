@@ -10,7 +10,24 @@ import plotly.graph_objects as go
 from nltk.tokenize import word_tokenize
 from nltk.stem import WordNetLemmatizer
 from nltk.corpus import stopwords
+import nltk
 
+
+@st.cache_resource
+def download_nltk_data():
+    packages = [
+        "punkt",
+        "punkt_tab",
+        "stopwords",
+        "wordnet",
+        "omw-1.4",
+        "averaged_perceptron_tagger",
+        "averaged_perceptron_tagger_eng"
+    ]
+    for pkg in packages:
+        nltk.download(pkg, quiet=True)
+
+download_nltk_data()
 @st.cache_resource  # Remove this decorator if using Gradio
 def download_nltk_data():
     for pkg in ["stopwords", "wordnet", "omw-1.4", "averaged_perceptron_tagger_eng"]:
